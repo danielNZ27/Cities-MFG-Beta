@@ -1,0 +1,9 @@
+Cities MFG components
+
+This folder contains the files Cities MFG needs to enable NVIDIA frame generation. Keep the entire folder with the mod; you do not need to run or copy anything yourself.
+
+When setup is needed, use the Cities MFG setup button on the game's main menu and confirm. The mod installs the required files when the game closes, then asks Skyve or Steam to reopen it. If neither is available, reopen the game yourself when prompted. Components are not installed or repaired without confirmation. You can also manage these files in Options > Cities MFG > Advanced.
+
+Before uninstalling the mod, save your city and choose Remove components in those options. After reopening the game, check Component status, then uninstall the mod normally. Your settings and logs are kept.
+
+The installer will not overwrite or remove unrelated or modified files. If setup fails, check Component status in the mod's options.

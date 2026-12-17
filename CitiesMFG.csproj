@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <ToolsPath>$([System.Environment]::GetEnvironmentVariable('CSII_TOOLPATH', 'EnvironmentVariableTarget.User'))</ToolsPath>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Version>0.4.0</Version>
+  </PropertyGroup>
+  <Import Project="$(ToolsPath)\Mod.props" />
+  <Import Project="$(ToolsPath)\Mod.targets" />
+  <PropertyGroup>
+    <LocalModsPath>$(MSBuildThisFileDirectory)..\out\Mods</LocalModsPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Game;Colossal.Core;Colossal.Logging;Colossal.IO.AssetDatabase;Colossal.UI;Colossal.UI.Binding;Colossal.Localization;Unity.InputSystem;UnityEngine.CoreModule;Unity.Burst;Unity.Collections;Unity.Entities;Unity.Mathematics;Unity.RenderPipelines.HighDefinition.Runtime;Unity.RenderPipelines.Core.Runtime">
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="System.Runtime.Serialization"><Private>false</Private></Reference>
+    <Reference Update="System;System.Core;System.Data"><Private>false</Private></Reference>
+    <ProjectReference Include="..\Native\Installer.csproj" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+  <Target Name="DeployComponents" AfterTargets="DeployWIP">
+    <Error Condition="!Exists('$(MSBuildThisFileDirectory)..\out\dxgi.dll')" Text="Build the native bridge before building the mod." />
+    <MSBuild Projects="$(MSBuildThisFileDirectory)..\Native\Installer.csproj" Targets="Build" Properties="Configuration=$(Configuration)" />
+    <ItemGroup>
+      <ComponentFiles Include="$(MSBuildThisFileDirectory)..\out\CitiesMFG\*.dll;$(MSBuildThisFileDirectory)..\out\CitiesMFG\*.txt;$(MSBuildThisFileDirectory)..\out\CitiesMFG\*.md" Exclude="$(MSBuildThisFileDirectory)..\out\CitiesMFG\bridge.log" />
+    </ItemGroup>
+    <Copy SourceFiles="@(ComponentFiles)" DestinationFolder="$(DeployDir)\Components\CitiesMFG" />
+    <Copy SourceFiles="$(MSBuildThisFileDirectory)..\out\dxgi.dll;$(MSBuildThisFileDirectory)..\out\Installer\CitiesMFGInstaller.exe" DestinationFolder="$(DeployDir)\Components" />
+    <Copy SourceFiles="$(MSBuildThisFileDirectory)ComponentInfo.txt" DestinationFiles="$(DeployDir)\Components\Read Me.txt" />
+    <Copy SourceFiles="$(MSBuildThisFileDirectory)UI\CitiesMFG.mjs" DestinationFolder="$(DeployDir)" />
+  </Target>
+</Project>

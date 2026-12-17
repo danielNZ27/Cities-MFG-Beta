@@ -1,0 +1,70 @@
+﻿<Publish>
+	<!--Id must be set in order to update existed mod. it is not required for publishing mod for the first time-->
+	<ModId Value="172547" />
+	<!--Name of the mod to display to players-->
+	<DisplayName Value="Cities MFG Beta" />
+	<!--Short description of the mod-->
+	<ShortDescription Value="NVIDIA DLSS Frame Generation for smoother camera movement in Cities: Skylines II." />
+	<!--Long description of the mod. Single line or multi line. Supports minimal markdown subset-->
+	<LongDescription>
+Cities MFG adds NVIDIA DLSS Frame Generation to Cities: Skylines II, creating extra frames for smoother camera movement. It does not speed up the simulation.
+
+## Requirements
+
+- Windows and a compatible NVIDIA GPU. RTX 40 series cards support 2×. RTX 50 series cards can use higher multipliers and automatic mode when supported by the driver.
+- Use DirectX 11 in borderless or windowed mode with HDR off.
+- Turn off NVIDIA Smooth Motion for Cities II before launching the game.
+
+This mod is experimental. Results depend on your hardware, settings, and city. If the game freezes on startup, close it and try starting it manually.
+
+## Setup
+
+1. Enable one copy of Cities MFG. If you tested a local copy, remove that copy before enabling the Paradox Mods version.
+2. If **Set up Cities MFG** appears on the main menu, select it and confirm. The game closes to install the graphics components. If it does not reopen, start it manually.
+3. Check **Options > Cities MFG > General > Component status**. If it says **Installed**, load a city to start frame generation.
+
+## Choosing your settings
+
+- **Frame multiplier** controls how many frames you see for each frame the game renders. Try 2× for quicker controls or 3× for smoother panning, if available.
+- **Automatically adjust frame generation** lets NVIDIA vary the multiplier to aim for your target FPS. The target includes generated frames.
+- **Road names** defaults to **Always visible**. For a clearer view, choose **Fade while moving** to bring names back when the camera stops, or **Hide** to keep them out of view while frame generation is on.
+- **Prefer steadier motion** is optional with a fixed multiplier. It adjusts the base frame rate limit in busy scenes. Peak FPS may drop.
+- **Diagnostics** shows the frame rate before and after generation. The 1% low and slow frame count help you spot stutters. Allow 500 game frames for the first reading.
+
+## Removal
+
+Before unsubscribing, save your city and choose **Options > Cities MFG > Advanced > Remove components**. Confirm, then check Component status after the game reopens. Logs and settings are kept.
+
+**Disclosure:** This mod was created with the help of AI.
+	</LongDescription>
+	<!--Thumbnail-->
+	<Thumbnail Value="Properties/Thumbnail.png" />
+	<!--Screenshot, can be set multiple times-->
+	<Screenshot Value="Properties\Screenshots\Snip1.png" />
+	<Screenshot Value="Properties\Screenshots\Snip2.png" />
+	<Screenshot Value="Properties\Screenshots\Snip3.png" />
+	<Screenshot Value="Properties\Screenshots\Snip4.png" />
+	<!--Tag, can be set multiple times-->
+	<Tag Value="Code Mod" />
+	<!--Link to the forum post where the mod can be discussed-->
+	<ForumLink Value="" />
+	<!--Version of the mod-->
+	<ModVersion Value="0.4.0" />
+	<!--Recommended version of the base game to use the mod-->
+	<GameVersion Value="1.7.*" />
+	<!--Dependency for the mod, can be set multiple times-->
+	<Dependency Id="" />
+	<!--Required DLC, can be set multiple times. Supported values are "Landmark Buildings", "San Fransisco Set", "Beach Properties", "Urban Promenades", "Modern Architecture"-->
+	<RequiredDLC Value="" />
+	<!--Change log for new version. Single line or multi line. Supports minimal markdown subset-->
+	<ChangeLog>
+- Improved road name stability while panning. Names stay visible by default. You can also fade them during camera movement or hide them.
+- Added **Prefer steadier motion** for fixed multipliers. It adjusts the base FPS limit as the workload changes.
+- Added 1% lows, slow frame counts and road name status to **Diagnostics**.
+- Frame rate sliders now wait until you finish adjusting them before applying changes.
+
+Upgrading from 0.3? Your settings carry over. If **Component status** says **Installed**, no component reinstall is needed.
+	</ChangeLog>
+	<!--External link, can be set multiple times. supported types are "discord", "github", "youtube", "twitch", "twitter", "x", "paypal", "patreon", "buymeacoffee", "kofi", "crowdin", "gitlab", "gofundme", "bluesky"-->
+	<ExternalLink Type="" Url="" />
+</Publish>
